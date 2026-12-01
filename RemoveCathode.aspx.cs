@@ -23,9 +23,27 @@ namespace CathodeWeb
             ddlGuns.DataBind();
         }
 
+        /// <summary>
+        /// Fills the cathode and gun ID when a real gun is chosen; clears them for the placeholder.
+        /// </summary>
         protected void ddlGuns_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddlGuns.Items.Count > 0)
+
+            if (ddlGuns.Items.Count == 0 || ddlGuns.SelectedValue == "0")
+            {
+                ClearGunFields();
+                return;
+            }
+
+            // DataValueField is Cathode, so SelectedValue is the cathode number
+            txtCathode.Text = ddlGuns.SelectedValue;
+            txtRemove.Text = string.Empty;
+            txtHVTimer.Text = string.Empty;
+            txtTotalHV.Text = string.Empty;
+            txtGunID.Text = GetGunID(ddlGuns.SelectedItem.Text, ddlFurnace.SelectedValue).ToString();
+
+            /*
+            //if (ddlGuns.Items.Count > 0)
             {
                 txtCathode.Text = ddlGuns.SelectedValue.ToString();
                 txtRemove.Text = string.Empty;
@@ -41,11 +59,22 @@ namespace CathodeWeb
                 txtHVTimer.Text = string.Empty;
                 txtTotalHV.Text = string.Empty;
             }
+            */
 
         }
 
         protected void ddlGuns_DataBound(object sender, EventArgs e)
         {
+
+            if (ddlFurnace.SelectedValue != "0")
+            {
+                ddlGuns.Items.Insert(0, new ListItem("---Select Gun---", "0"));
+                ddlGuns.SelectedIndex = 0;
+            }
+
+            ClearGunFields();
+
+            /*
             if (ddlGuns.Items.Count > 0)
             {
                 txtCathode.Text = ddlGuns.SelectedValue.ToString();
@@ -59,8 +88,22 @@ namespace CathodeWeb
                 txtHVTimer.Text = string.Empty;
                 txtTotalHV.Text = string.Empty;
             }
+            */
 
         }
+
+        /// <summary>
+        /// Clears every field that depends on the selected gun.
+        /// </summary>
+        private void ClearGunFields()
+        {
+            txtCathode.Text = string.Empty;
+            txtGunID.Text = string.Empty;
+            txtRemove.Text = string.Empty;
+            txtHVTimer.Text = string.Empty;
+            txtTotalHV.Text = string.Empty;
+        }
+
 
         protected void btnRemove_Click(object sender, EventArgs e)
         {
@@ -102,6 +145,21 @@ namespace CathodeWeb
                 return;
             }
             */
+
+            // Reject placeholder selections
+            if (ddlFurnace.SelectedValue == "0")
+            {
+                lblError.Text = "Please select an EB furnace.";
+                lblError.Visible = true;
+                return;
+            }
+
+            if (ddlGuns.Items.Count == 0 || ddlGuns.SelectedValue == "0")
+            {
+                lblError.Text = "Please select a gun.";
+                lblError.Visible = true;
+                return;
+            }
 
             //Install Time Input Check
             if (txtRemove.Text.Length < 5)
@@ -630,6 +688,21 @@ namespace CathodeWeb
 
         protected void btnTimer_Click(object sender, EventArgs e)
         {
+            // Reject placeholder selections
+            if (ddlFurnace.SelectedValue == "0")
+            {
+                lblError.Text = "Please select an EB furnace.";
+                lblError.Visible = true;
+                return;
+            }
+
+            if (ddlGuns.Items.Count == 0 || ddlGuns.SelectedValue == "0")
+            {
+                lblError.Text = "Please select a gun.";
+                lblError.Visible = true;
+                return;
+            }
+
             if (txtRemove.Text.Length < 5)
             {
                 lblError.Text = "Please provide a valid time value.";

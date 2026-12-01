@@ -23,7 +23,8 @@ WHERE furnace = @FurnaceID ORDER BY Gun_Number">
                   </td>
                   <td></td>
                   <td>
-                  <asp:DropDownList ID="ddlFurnace" runat="server" Width="150px" AutoPostBack="True" OnSelectedIndexChanged="ddlFurnace_SelectedIndexChanged">
+                  <asp:DropDownList ID="ddlFurnace" runat="server" Width="160px" AutoPostBack="True" OnSelectedIndexChanged="ddlFurnace_SelectedIndexChanged">
+                      <asp:ListItem Text="---Select Furnace---" Value="0" Selected="True" />
                       <asp:ListItem Value="1">EB1</asp:ListItem>
                       <asp:ListItem Value="2">EB2</asp:ListItem>
                       </asp:DropDownList>
@@ -41,7 +42,7 @@ WHERE furnace = @FurnaceID ORDER BY Gun_Number">
                  </td>
                  <td></td>
                  <td>
-                     <asp:DropDownList ID="ddlGuns" runat="server" Width="150px" DataSourceID="SqlGuns" DataTextField="Gun_Number" DataValueField="Cathode" AutoPostBack="True" OnDataBound="ddlGuns_DataBound" OnSelectedIndexChanged="ddlGuns_SelectedIndexChanged" ></asp:DropDownList>
+                     <asp:DropDownList ID="ddlGuns" runat="server" Width="160px" DataSourceID="SqlGuns" DataTextField="Gun_Number" DataValueField="Cathode" AutoPostBack="True" OnDataBound="ddlGuns_DataBound" OnSelectedIndexChanged="ddlGuns_SelectedIndexChanged" ></asp:DropDownList>
                      <asp:TextBox ID="txtGunID" runat="server" Visible="False"></asp:TextBox>
                  </td>
              </tr>

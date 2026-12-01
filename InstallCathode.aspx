@@ -40,7 +40,8 @@ ORDER BY GunNumber">
                   </td>
                   <td></td>
                   <td>
-                  <asp:DropDownList ID="ddlFurnace" runat="server" Width="150px" AutoPostBack="True" OnSelectedIndexChanged="ddlFurnace_SelectedIndexChanged">
+                  <asp:DropDownList ID="ddlFurnace" runat="server" Width="165px" AutoPostBack="True" OnSelectedIndexChanged="ddlFurnace_SelectedIndexChanged">
+                      <asp:ListItem Text="---Select Furnace---" Value="0" Selected="True" />
                       <asp:ListItem Value="1">EB1</asp:ListItem>
                       <asp:ListItem Value="2">EB2</asp:ListItem>
                       </asp:DropDownList>
@@ -58,7 +59,7 @@ ORDER BY GunNumber">
                   </td>
                   <td></td>
                   <td>
-                      <asp:DropDownList ID="ddlCathode" runat="server" Width="150px" DataSourceID="sqlCathode" DataTextField="Cathode_Number" DataValueField="id" AutoPostBack="True" ></asp:DropDownList>
+                      <asp:DropDownList ID="ddlCathode" runat="server" Width="165px" DataSourceID="sqlCathode" DataTextField="Cathode_Number" DataValueField="id" AutoPostBack="True" OnDataBound="ddlCathode_DataBound" ></asp:DropDownList>
                   </td>
               </tr>
               <tr>
@@ -73,7 +74,7 @@ ORDER BY GunNumber">
                  </td>
                  <td></td>
                  <td>
-                     <asp:DropDownList ID="ddlGuns" runat="server" Width="150px" DataSourceID="sqlGuns" DataTextField="GunNumber" DataValueField="id" AutoPostBack="True" ></asp:DropDownList>
+                     <asp:DropDownList ID="ddlGuns" runat="server" Width="165px" DataSourceID="sqlGuns" DataTextField="GunNumber" DataValueField="id" AutoPostBack="True" ></asp:DropDownList>
                  </td>
              </tr>
              

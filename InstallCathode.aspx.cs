@@ -47,6 +47,21 @@ namespace CathodeWeb
             }
             */
 
+            // Reject the placeholder selections before calling spInstallCathode
+            if (ddlFurnace.SelectedValue == "0")
+            {
+                lblError.Text = "Please select an EB furnace.";
+                lblError.Visible = true;
+                return;
+            }
+
+            if (ddlCathode.SelectedValue == "0")
+            {
+                lblError.Text = "Please select a cathode.";
+                lblError.Visible = true;
+                return;
+            }
+
             //Install Time Input Check
             if (txtInstall.Text.Length < 5)
             {
@@ -242,6 +257,22 @@ namespace CathodeWeb
 
         protected void btnTimer_Click(object sender, EventArgs e)
         {
+
+            // Reject the placeholder selections before calling spInstallCathode
+            if (ddlFurnace.SelectedValue == "0")
+            {
+                lblError.Text = "Please select an EB furnace.";
+                lblError.Visible = true;
+                return;
+            }
+
+            if (ddlCathode.SelectedValue == "0")
+            {
+                lblError.Text = "Please select a cathode.";
+                lblError.Visible = true;
+                return;
+            }
+
             if (txtInstall.Text.Length < 5)
             {
                 lblError.Text = "Please provide a valid time value.";
@@ -340,6 +371,12 @@ namespace CathodeWeb
             {
                 return 0;
             }
+        }
+
+        protected void ddlCathode_DataBound(object sender, EventArgs e)
+        {
+            ddlCathode.Items.Insert(0, new ListItem("---Select Cathode---", "0"));
+            ddlCathode.SelectedIndex = 0;
         }
     }
 }
